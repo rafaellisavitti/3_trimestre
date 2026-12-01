@@ -1,0 +1,36 @@
+# --- PARTE 1: CADASTRO DO JOGADOR ---
+nome = input("Digite o nome do jogador: ")
+pontuacao = input("Digite a pontuação do jogador: ")
+
+with open("jogadores.txt", "a", encoding="utf-8") as arquivo:
+    arquivo.write(f"{nome},{pontuacao}\n")
+
+print("Jogador salvo com sucesso!\n")
+
+
+# --- PARTE 2: LEITURA E MAIOR PONTUAÇÃO ---
+try:
+    maior_pontuacao = None
+    melhor_jogador = ""
+
+    with open("jogadores.txt", "r", encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            linha = linha.strip()
+            if not linha or "," not in linha:
+                continue
+            
+            # Separa o nome da pontuação pela vírgula
+            nome_atual, pts_str = linha.rsplit(",", 1)
+            pts_atual = int(pts_str)
+
+            if maior_pontuacao is None or pts_atual > maior_pontuacao:
+                maior_pontuacao = pts_atual
+                melhor_jogador = nome_atual
+
+    if melhor_jogador:
+        print(f'Melhor jogador: {melhor_jogador} com {maior_pontuacao} pontos')
+    else:
+        print('Nenhum jogador encontrado no arquivo.')
+
+except FileNotFoundError:
+    print('O arquivo jogadores.txt ainda não foi criado.')
